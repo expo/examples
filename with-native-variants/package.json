@@ -6,7 +6,7 @@
   "dependencies": {
     "expo": "~57.0.24",
     "expo-application": "~57.0.3",
-    "expo-native-variants": "~0.6.0",
+    "expo-native-variants": "~0.6.1",
     "react": "19.2.3",
     "react-native": "0.86.3"
   }
