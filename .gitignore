@@ -46,3 +46,6 @@ report.html
 /with-webgpu/android
 
 /with-skia/public/canvaskit.wasm
+
+/with-native-variants/ios
+/with-native-variants/android
