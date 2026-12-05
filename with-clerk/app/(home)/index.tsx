@@ -1,38 +1,49 @@
-import { useUser } from '@clerk/clerk-expo'
+import { useAuth, useUser } from '@clerk/expo'
 import { useEffect, useState } from 'react'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
 
-import { SignOutButton } from '../../components/SignOutButton'
+import { UserButton } from '../../components/UserButton'
 
 export default function Home() {
+  const { getToken } = useAuth()
   const { user } = useUser()
   const [data, setData] = useState()
   const [error, setError] = useState<Error>()
 
   useEffect(() => {
-    const fn = async () => {
+    const fetchData = async () => {
       try {
-        const r = await fetch('/api')
-        const json = await r.json()
-        setData(json)
+        // Native apps don't send session cookies, so pass the session token
+        // for the server middleware to verify.
+        const token = await getToken()
+        const response = await fetch('/api', {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`)
+        }
+        setData(await response.json())
       } catch (e) {
-        setError(e)
+        setError(e as Error)
       }
     }
-    void fn()
-  }, [])
+    void fetchData()
+  }, [getToken])
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
       <View style={styles.main}>
         <View style={styles.header}>
-          <Text style={styles.title}>Welcome</Text>
-          <Text style={styles.email}>{user?.emailAddresses[0].emailAddress}</Text>
+          <View style={styles.headerText}>
+            <Text style={styles.title}>Welcome</Text>
+            <Text style={styles.email}>{user?.primaryEmailAddress?.emailAddress}</Text>
+          </View>
+          <UserButton />
         </View>
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>API Response</Text>
-          {Boolean(error) && (
+          {error !== undefined && (
             <View style={styles.errorContainer}>
               <Text style={styles.errorText}>Error: {error.message}</Text>
             </View>
@@ -45,10 +56,6 @@ export default function Home() {
           {!data && !error && (
             <Text style={styles.loadingText}>Loading...</Text>
           )}
-        </View>
-
-        <View style={styles.buttonContainer}>
-          <SignOutButton />
         </View>
       </View>
     </ScrollView>
@@ -73,6 +80,9 @@ const styles = StyleSheet.create({
     gap: 24,
   },
   header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
     backgroundColor: '#ffffff',
     padding: 32,
     borderRadius: 16,
@@ -84,6 +94,9 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 4,
+  },
+  headerText: {
+    flex: 1,
   },
   title: {
     fontSize: 32,
@@ -144,10 +157,5 @@ const styles = StyleSheet.create({
     color: '#666666',
     fontSize: 14,
     fontStyle: 'italic',
-  },
-  buttonContainer: {
-    maxWidth: 200,
-    marginHorizontal: 'auto',
-    width: '100%',
   },
 });

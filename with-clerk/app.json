@@ -9,15 +9,12 @@
       "output": "server"
     },
     "plugins": [
-      [
-        "expo-router",
-        {
-          "unstable_useServerMiddleware": true
-        }
-      ],
+      "expo-router",
       "expo-secure-store",
       "expo-splash-screen",
-      "expo-status-bar"
+      "expo-status-bar",
+      "@clerk/expo",
+      "@clerk/expo-native-components"
     ]
   }
 }
