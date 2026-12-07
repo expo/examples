@@ -6,7 +6,7 @@ import {
   cacheExchange,
 } from "urql";
 
-const API_URL = process.env.EXPO_PUBLIC_API_URL || "http://localhost:8081";
+const API_URL = process.env.EXPO_PUBLIC_API_URL || "";
 
 const urqlClient = new UrqlClient({
   url: API_URL + "/api/graphql",

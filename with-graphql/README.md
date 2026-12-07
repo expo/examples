@@ -73,11 +73,13 @@ npx eas-cli deploy --prod
 
 This will print out a production URL, like `https://your-chosen-name.expo.app`: your API will be available from `https://your-chosen-name.expo.app/api/graphql`.
 
-To test the deployed API in your local project, copy `.env.example` into `.env.local` and add
+By default, the app sends queries to `/api/graphql` on the Expo dev server or the deployed website. To use a separately deployed API during local development, copy `.env.example` into `.env.local` and add
 
 ```
 EXPO_PUBLIC_API_URL=https://your-chosen-name.expo.app
 ```
+
+For a native build on EAS, set `EXPO_PUBLIC_API_URL` to the deployed API origin in the [EAS environment](https://docs.expo.dev/eas/environment-variables/) used by the build.
 
 To deploy the API including the web UI, export without the `no-ssg` flag:
 
