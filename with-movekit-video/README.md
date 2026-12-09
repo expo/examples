@@ -9,7 +9,7 @@
   <img alt="Supports Expo Web" longdesc="Supports Expo Web" src="https://img.shields.io/badge/web-4630EB.svg?style=flat-square&logo=GOOGLE-CHROME&labelColor=4285F4&logoColor=fff" />
 </p>
 
-Fitness apps often need short, muted, seamless looping exercise videos that replay instantly without re-downloading on every set. This example demonstrates how to combine `expo-video`, `expo-file-system` local disk caching, and keyless public CC BY 4.0 exercise metadata from [MoveKit](https://movekit.com) (697 looping H.264 MP4 previews, zero API key required).
+Fitness apps often need short, muted, seamless looping exercise videos that replay instantly without re-downloading on every set. This example demonstrates how to combine `expo-video`, `expo-file-system` local disk caching, and keyless public CC BY 4.0 exercise metadata from [MoveKit](https://movekit.com) (hundreds of looping H.264 MP4 previews from the live catalog at `movekit.com/catalog.json`, zero API key required).
 
 ## Launch your own
 
