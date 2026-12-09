@@ -35,7 +35,7 @@ It includes the following a simple list of products that update in real-time. It
 
   This will prompt you to log in with GitHub, create a project, and save your production and deployment URLs.
 
-  It will also create a `.env.local` file with neccessary env variables and a `convex/` folder for you to write your backend API functions in. The dev command will then continue running to sync your functions with your dev deployment in the cloud.
+  It will also create a `.env.local` file with necessary env variables and a `convex/` folder for you to write your backend API functions in. The dev command will then continue running to sync your functions with your dev deployment in the cloud.
 
 - Add sample products to your database
 
