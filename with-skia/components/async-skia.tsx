@@ -1,6 +1,6 @@
 // Helper to ensure Skia loads or throws inside of React Suspense on web.
 import { use } from "react";
-import { LoadSkiaWeb } from "@shopify/react-native-skia/lib/module/web";
+import { LoadSkiaWeb } from "react-native-skia/lib/module/web";
 
 let skiaPromise: Promise<void> | null = null;
 
