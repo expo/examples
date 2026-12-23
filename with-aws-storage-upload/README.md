@@ -14,7 +14,7 @@ This example demonstrates how to use the AWS Amplify to provision and use the AP
 
 - Create a new AWS account
 - Run `npm install -g @aws-amplify/cli` to install Amplify CLI
-- Run `amplify init` to initilise a new Amplify project
+- Run `amplify init` to initialise a new Amplify project
 - Run `amplify push` to deploy the Storage and Auth resources in AWS
 
 ### Running the app
