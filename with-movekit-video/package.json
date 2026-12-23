@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "expo": "~57.0.1",
+    "expo-file-system": "~57.0.7",
+    "expo-video": "~57.0.5",
+    "movekit": "~0.2.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.0",
+    "react-native-web": "~0.21.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.14",
+    "typescript": "~6.0.3"
+  }
+}
