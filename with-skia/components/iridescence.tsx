@@ -6,7 +6,7 @@ import {
   Shader,
   Fill,
   useClock,
-} from "@shopify/react-native-skia";
+} from "react-native-skia";
 import { useDerivedValue } from "react-native-reanimated";
 import { useWindowDimensions } from "react-native";
 

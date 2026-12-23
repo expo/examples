@@ -1,6 +1,6 @@
 # Expo Skia example
 
-Use [`expo-router`](https://docs.expo.dev/router/introduction/) with [`@shopify/react-native-skia`](https://shopify.github.io/react-native-skia/) to build beautiful, high-performance graphics applications across web and native.
+Use [`expo-router`](https://docs.expo.dev/router/introduction/) with [`react-native-skia`](https://wcandillon.github.io/react-native-skia/) to build beautiful, high-performance graphics applications across web and native.
 
 ## Launch your own
 
@@ -26,4 +26,4 @@ Deploy on all platforms with Expo Application Services (EAS).
 ## 📝 Notes
 
 - [Expo Router: Docs](https://docs.expo.dev/router/introduction/)
-- [React Native Skia: Docs](https://shopify.github.io/react-native-skia/)
+- [React Native Skia: Docs](https://wcandillon.github.io/react-native-skia/)
