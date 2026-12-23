@@ -30,7 +30,7 @@ npx create-expo --example with-e2e
 cd with-e2e
 ```
 
-Use Node 22.12 or later. The app needs a build. Expo Go does not run it.
+Use Node 22 (22.22.3 or later), Node 24 (24.8 or later), or Node 26 or later. The app needs a build. Expo Go does not run it.
 
 ### Run the tests on your computer
 
