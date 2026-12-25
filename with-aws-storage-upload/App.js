@@ -37,7 +37,7 @@ export default function App() {
       aspect: [4, 3],
     });
 
-    this.handleImagePicked(result);
+    handleImagePicked(result);
   };
 
   const pickImage = async () => {
@@ -47,10 +47,10 @@ export default function App() {
       quality: 1,
     });
 
-    this.handleImagePicked(result);
+    handleImagePicked(result);
   };
 
-  handleImagePicked = async (pickerResult) => {
+  const handleImagePicked = async (pickerResult) => {
     try {
       if (pickerResult.cancelled) {
         alert("Upload cancelled");
@@ -67,7 +67,7 @@ export default function App() {
     }
   };
 
-  uploadImage = (filename, img) => {
+  const uploadImage = (filename, img) => {
     Auth.currentCredentials();
     return Storage.put(filename, img, {
       level: "public",
@@ -94,7 +94,7 @@ export default function App() {
     setPercentage(number);
   };
 
-  downloadImage = (uri) => {
+  const downloadImage = (uri) => {
     Storage.get(uri)
       .then((result) => setImage(result))
       .catch((err) => console.log(err));
