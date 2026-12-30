@@ -1,5 +1,7 @@
 # Offline document search
 
+This example targets Android, iOS, and web.
+
 Search three sections of a shop handbook on the device. The result shows the matching passage and its source section. The app bundles the text with its JavaScript.
 
 ## How to use
