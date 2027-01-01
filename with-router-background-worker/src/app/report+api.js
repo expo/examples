@@ -20,11 +20,11 @@ async function handle(request, save) {
   if (!existsSync(join(directory, "worker.mjs"))) return json({ status: "setup" }, 503);
 
   try {
-    let receipt;
+    let result;
     if (save) {
       if (pendingSave) return json({ status: "unknown" }, 409);
       pendingSave = report("request").finally(() => { pendingSave = undefined; });
-      receipt = await pendingSave;
+      result = await pendingSave;
     } else {
       // A failed reply can still mean the request committed. Read after the writer exits.
       if (pendingSave) await pendingSave.catch(() => {});
@@ -37,11 +37,10 @@ async function handle(request, save) {
         }
         return json({ status: "empty" }, 200);
       }
-      receipt = await report("status");
-      if (receipt.status === "succeeded" && url.searchParams.get("download") === "csv") {
-        return await download();
-      }
+      result = await report("status");
+      if (result.csv && url.searchParams.get("download") === "csv") return download(result.csv);
     }
+    const { receipt } = result;
     return json(receipt, receipt.status === "pending" ? 202 : 200);
   } catch {
     return json({ status: "unknown" }, 503);

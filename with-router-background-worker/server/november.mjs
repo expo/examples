@@ -22,22 +22,25 @@ export async function report(action) {
   const args = action === "status" ? [id] : [id, month];
   const row = JSON.parse(await run("worker.mjs", action, ...args));
   if (row.id !== id || row.month !== month) throw Error("Unexpected request");
-  if (row.status === "pending") return { status: "pending" };
+  if (row.status === "pending") return { receipt: { status: "pending" } };
   if (row.status !== "succeeded" || row.rows !== 100_000 ||
       row.bytes !== bytes || row.sha256 !== digest) throw Error("Unexpected report");
-  return { status: "succeeded", rows: row.rows };
-}
 
-export async function finish() {
-  // Only finish this request if the original month matches. Reopening is safe.
-  if ((await report("work-checked")).status !== "succeeded") throw Error("Still pending");
-}
-
-export async function download() {
+  // The receipt can survive damage to the stored CSV. Verify it before showing Ready.
   const csv = await run("save-csv.mjs", "--stdout", id, month);
   if (csv.length !== bytes || createHash("sha256").update(csv).digest("hex") !== digest) {
     throw Error("Unexpected CSV");
   }
+  return { receipt: { status: "succeeded", rows: row.rows }, csv };
+}
+
+export async function finish() {
+  // Only finish this request if the original month matches. Reopening is safe.
+  const { receipt } = await report("work-checked");
+  if (receipt.status !== "succeeded") throw Error("Still pending");
+}
+
+export function download(csv) {
   return new Response(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
