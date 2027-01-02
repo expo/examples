@@ -39,6 +39,22 @@ npx expo run:android
 
 For web, run `npx expo start --web`.
 
+### Sign in with Apple
+
+The `@clerk/expo` config plugin adds the Sign in with Apple entitlement to the iOS app. Apps with this entitlement must be code signed, even for the iOS Simulator, so `npx expo run:ios` needs an Apple Developer account. If you don't use Sign in with Apple, turn off the entitlement in `app.json`:
+
+```diff
+     "plugins": [
+       "expo-router",
+       "expo-secure-store",
+       "expo-splash-screen",
+       "expo-status-bar",
+-      "@clerk/expo",
++      ["@clerk/expo", { "appleSignIn": false }],
+       "@clerk/expo-native-components"
+     ]
+```
+
 Deploy on all platforms with Expo Application Services (EAS).
 
 - Deploy the website: `npx eas-cli deploy` — [Learn more](https://docs.expo.dev/eas/hosting/get-started/)
